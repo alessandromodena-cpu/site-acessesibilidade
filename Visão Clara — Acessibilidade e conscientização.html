@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f3a">
+  <meta name="description" content="Informação acessível sobre saúde visual, inclusão e cuidados com a visão.">
+  <title>Visão Clara — Acessibilidade e conscientização</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Visão Clara — Acessibilidade e conscientização_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17312e;
+      --ink-soft: #48615d;
+      --forest: #173f3a;
+      --forest-light: #28655d;
+      --paper: #f7f4eb;
+      --surface: #fffdf7;
+      --sun: #efb94f;
+      --sun-light: #f9df9d;
+      --line: #c9d3cb;
+      --focus: #b4471f;
+      --shadow: 0 18px 50px rgba(23, 49, 46, 0.12);
+      --radius: 1.25rem;
+      --text-size: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--text-size);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 10%, rgba(239, 185, 79, 0.2), transparent 24rem),
+        linear-gradient(180deg, #faf8f1 0%, var(--paper) 100%);
+      font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(rgba(23, 63, 58, 0.13) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      content: "";
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 4px solid var(--sun);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 0.5rem;
+      transform: translateY(-150%);
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      color: #fffdf7;
+      background: var(--forest);
+    }
+
+    .site-header::after {
+      position: absolute;
+      right: -7rem;
+      bottom: -14rem;
+      width: 32rem;
+      height: 32rem;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 3.5rem rgba(255, 255, 255, 0.035),
+        0 0 0 7rem rgba(255, 255, 255, 0.025);
+      content: "";
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: end;
+      min-height: 34rem;
+      padding-block: clamp(4rem, 8vw, 7rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.1rem;
+      color: var(--sun-light);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 2.5rem;
+      height: 2px;
+      background: var(--sun);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(3.5rem, 8vw, 7.2rem);
+      letter-spacing: -0.055em;
+    }
+
+    .slogan {
+      max-width: 39rem;
+      margin: 1.5rem 0 0;
+      color: #d9e6df;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+    }
+
+    .header-note {
+      position: relative;
+      margin: 0 0 1rem;
+      padding: 2rem;
+      color: var(--ink);
+      background: var(--sun);
+      border-radius: 50% 50% 48% 52% / 46% 42% 58% 54%;
+      box-shadow: 0 1rem 3rem rgba(8, 31, 28, 0.25);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      line-height: 1.25;
+      transform: rotate(2deg);
+    }
+
+    main {
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .audio-panel {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      margin-top: -7rem;
+      margin-bottom: 4rem;
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      background: var(--surface);
+      border: 1px solid rgba(23, 63, 58, 0.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .audio-intro h2 {
+      margin: 0 0 0.55rem;
+      color: var(--forest);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+    }
+
+    .audio-intro p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.68rem 1rem;
+      color: #fff;
+      background: var(--forest);
+      border: 2px solid var(--forest);
+      border-radius: 999px;
+      font-weight: 700;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      color: var(--forest);
+      background: var(--sun-light);
+      transform: translateY(-2px);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button.secondary {
+      color: var(--forest);
+      background: transparent;
+    }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      transform: none;
+    }
+
+    .button svg,
+    .section-listen svg {
+      width: 1.2em;
+      height: 1.2em;
+      flex: 0 0 auto;
+      fill: currentColor;
+    }
+
+    .speed-control {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      min-height: 3rem;
+      padding: 0.25rem 0.45rem 0.25rem 0.9rem;
+      color: var(--ink);
+      background: #eef1e9;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .speed-control select {
+      min-height: 2.35rem;
+      padding-inline: 0.6rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .audio-status {
+      grid-column: 2;
+      min-height: 1.6rem;
+      margin: -1.25rem 0 0;
+      color: var(--forest-light);
+      font-weight: 700;
+    }
+
+    .accessibility-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .tool-button {
+      padding: 0.55rem 0.85rem;
+      color: var(--forest);
+      background: transparent;
+      border: 1px solid var(--forest-light);
+      border-radius: 0.55rem;
+      font-weight: 700;
+    }
+
+    .tool-button:hover,
+    .tool-button[aria-pressed="true"] {
+      color: #fff;
+      background: var(--forest);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .section-card {
+      position: relative;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      background: rgba(255, 253, 247, 0.9);
+      border: 1px solid rgba(23, 63, 58, 0.13);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 35px rgba(23, 49, 46, 0.07);
+    }
+
+    .section-card + .section-card {
+      margin-top: 2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      gap: 1rem;
+      align-items: start;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--sun);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--forest);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .section-listen {
+      display: inline-flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 0.5rem 0.7rem;
+      color: var(--forest);
+      background: var(--sun-light);
+      border: 0;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .section-listen:hover {
+      background: var(--sun);
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .conditions {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: conditions;
+    }
+
+    .condition {
+      position: relative;
+      padding: 1.35rem 1.35rem 1.35rem 4.6rem;
+      background: #f0f2e9;
+      border-left: 4px solid var(--forest-light);
+      border-radius: 0.75rem;
+      counter-increment: conditions;
+    }
+
+    .condition::before {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.25rem;
+      display: grid;
+      width: 2.4rem;
+      height: 2.4rem;
+      place-items: center;
+      color: #fff;
+      background: var(--forest);
+      border-radius: 50%;
+      content: counter(conditions, decimal-leading-zero);
+      font-weight: 700;
+    }
+
+    .condition h3 {
+      margin: 0 0 0.8rem;
+      color: var(--forest);
+      font-size: 1.35rem;
+    }
+
+    .condition p {
+      margin: 0.45rem 0;
+    }
+
+    .condition strong {
+      color: var(--forest);
+    }
+
+    .callout {
+      margin-top: 2rem;
+      padding: 1.25rem 1.4rem;
+      color: #fff;
+      background: var(--forest);
+      border-radius: 0.85rem;
+    }
+
+    .callout strong {
+      color: var(--sun-light);
+    }
+
+    footer {
+      padding-block: 2.5rem;
+      color: #d9e6df;
+      background: #102e2a;
+    }
+
+    .footer-inner {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-inner p {
+      max-width: 52rem;
+      margin: 0;
+    }
+
+    .footer-mark {
+      color: var(--sun);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    body.high-contrast {
+      --ink: #101817;
+      --ink-soft: #101817;
+      --forest: #102e2a;
+      --forest-light: #174b43;
+      --paper: #fff;
+      --surface: #fff;
+      --sun: #f0b400;
+      --sun-light: #ffe08a;
+      --line: #253d39;
+    }
+
+    body.high-contrast::before {
+      display: none;
+    }
+
+    @media (max-width: 780px) {
+      .header-inner,
+      .audio-panel,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-inner {
+        min-height: 31rem;
+        align-items: center;
+      }
+
+      .header-note {
+        max-width: 22rem;
+      }
+
+      .audio-panel {
+        margin-top: -3rem;
+      }
+
+      .audio-status {
+        grid-column: 1;
+        margin-top: -0.75rem;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-listen {
+        margin-top: 0.8rem;
+      }
+
+      .footer-inner {
+        display: block;
+      }
+
+      .footer-mark {
+        display: block;
+        margin-bottom: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .audio-controls,
+      .button,
+      .speed-control {
+        width: 100%;
+      }
+
+      .condition {
+        padding: 4.4rem 1.15rem 1.15rem;
+      }
+
+      .condition::before {
+        top: 1.1rem;
+        left: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="https://projetodefisica.netlify.app/#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Informação para todos</p>
+        <h1>Visão Clara</h1>
+        <p class="slogan">Conhecer diferentes formas de enxergar é o primeiro passo para construir um mundo mais acessível.</p>
+      </div>
+      <p class="header-note">A verdadeira visão começa na inclusão.</p>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="audio-panel" aria-labelledby="titulo-audio">
+      <div class="audio-intro">
+        <h2 id="titulo-audio">Ouça esta página</h2>
+        <p>Use os controles para ouvir, pausar ou ajustar a velocidade da leitura.</p>
+      </div>
+      <div class="audio-controls" aria-label="Controles de leitura em voz alta">
+        <button class="button" id="play-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+          <span>Ouvir tudo</span>
+        </button>
+        <button class="button secondary" id="pause-button" type="button" disabled="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
+          <span>Pausar</span>
+        </button>
+        <button class="button secondary" id="stop-button" type="button" disabled="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"></path></svg>
+          <span>Parar</span>
+        </button>
+        <label class="speed-control" for="speech-rate">
+          Velocidade
+          <select id="speech-rate">
+            <option value="0.75">Lenta</option>
+            <option value="1" selected="">Normal</option>
+            <option value="1.25">Rápida</option>
+            <option value="1.5">Muito rápida</option>
+          </select>
+        </label>
+      </div>
+      <p class="audio-status" id="audio-status" role="status" aria-live="polite">Leitura pronta para começar.</p>
+    </section>
+
+    <nav class="accessibility-tools" aria-label="Ajustes de acessibilidade visual">
+      <button class="tool-button" id="increase-text" type="button">Aumentar texto</button>
+      <button class="tool-button" id="reset-text" type="button">Tamanho padrão</button>
+      <button class="tool-button" id="contrast-toggle" type="button" aria-pressed="false">Alto contraste</button>
+    </nav>
+
+    <div class="content-grid">
+      <section class="section-card readable-section" id="sobre" aria-labelledby="titulo-sobre">
+        <div class="section-heading">
+          <h2 id="titulo-sobre">Sobre o projeto</h2>
+          <button class="section-listen" type="button" data-read-section="sobre" aria-label="Ouvir a seção Sobre o projeto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"></path></svg>
+            Ouvir seção
+          </button>
+        </div>
+        <p>O site Visão Clara informa sobre problemas visuais e reforça a importância da acessibilidade. O conteúdo é destinado a pessoas com deficiência visual, familiares, educadores e todas as pessoas interessadas em inclusão.</p>
+        <p>Problemas visuais são alterações na capacidade de enxergar com clareza. Eles podem variar de dificuldades simples até a perda total da visão.</p>
+        <div class="callout"><strong>Inclusão na prática:</strong> informação clara, navegação por teclado e alternativas em áudio ajudam mais pessoas a acessar o mesmo conteúdo com autonomia.</div>
+      </section>
+
+      <section class="section-card readable-section" id="problemas-visuais" aria-labelledby="titulo-problemas">
+        <div class="section-heading">
+          <h2 id="titulo-problemas">Problemas visuais comuns</h2>
+          <button class="section-listen" type="button" data-read-section="problemas-visuais" aria-label="Ouvir a seção Problemas visuais comuns">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"></path></svg>
+            Ouvir seção
+          </button>
+        </div>
+
+        <ol class="conditions">
+          <li class="condition">
+            <h3>Erros de refração</h3>
+            <p>Incluem miopia, hipermetropia e astigmatismo.</p>
+            <p><strong>Sintomas:</strong> visão embaçada, dores de cabeça e cansaço nos olhos.</p>
+            <p><strong>Impacto:</strong> dificultam a leitura, o trabalho no computador e o reconhecimento de objetos distantes.</p>
+            <p><strong>Tratamento:</strong> uso de óculos, lentes de contato ou cirurgia refrativa, conforme avaliação profissional.</p>
+          </li>
+          <li class="condition">
+            <h3>Catarata</h3>
+            <p><strong>Sintomas:</strong> visão nublada ou opaca, como se houvesse uma névoa constante.</p>
+            <p><strong>Impacto:</strong> prejudica atividades diárias como ler, dirigir e caminhar com segurança.</p>
+            <p><strong>Tratamento:</strong> pode envolver cirurgia para substituir o cristalino por uma lente artificial, após avaliação médica.</p>
+          </li>
+          <li class="condition">
+            <h3>Glaucoma</h3>
+            <p><strong>Sintomas:</strong> perda gradual da visão lateral. A condição costuma ser silenciosa nas fases iniciais.</p>
+            <p><strong>Impacto:</strong> pode levar à perda irreversível da visão quando não é diagnosticado e tratado.</p>
+            <p><strong>Tratamento:</strong> pode incluir colírios, medicamentos ou procedimentos, sempre com acompanhamento médico.</p>
+          </li>
+          <li class="condition">
+            <h3>Retinopatia diabética</h3>
+            <p><strong>Sintomas:</strong> visão borrada, manchas escuras no campo visual e alteração na percepção das cores.</p>
+            <p><strong>Impacto:</strong> dificulta a leitura e tarefas que exigem precisão.</p>
+            <p><strong>Tratamento:</strong> inclui controle do diabetes e, em alguns casos, laser ou medicamentos indicados por especialista.</p>
+          </li>
+        </ol>
+
+        <div class="callout"><strong>Importante:</strong> este conteúdo é informativo e não substitui uma consulta. Alterações na visão devem ser avaliadas por um oftalmologista.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-mark">Visão Clara</span>
+      <p>Conteúdo criado para ampliar a conscientização sobre saúde visual e mostrar que acessibilidade beneficia toda a sociedade.</p>
+    </div>
+  </footer>
+
+  <script>
+    const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const speech = speechSupported ? window.speechSynthesis : null;
+    const playButton = document.getElementById('play-button');
+    const pauseButton = document.getElementById('pause-button');
+    const stopButton = document.getElementById('stop-button');
+    const speechRate = document.getElementById('speech-rate');
+    const audioStatus = document.getElementById('audio-status');
+    const contrastToggle = document.getElementById('contrast-toggle');
+    let currentUtterance = null;
+    let textScale = 1;
+
+    function setAudioState(state) {
+      const isActive = state === 'playing' || state === 'paused';
+      pauseButton.disabled = !isActive;
+      stopButton.disabled = !isActive;
+
+      if (state === 'playing') {
+        pauseButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>Pausar</span>';
+        audioStatus.textContent = 'Leitura em andamento.';
+      } else if (state === 'paused') {
+        pauseButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Continuar</span>';
+        audioStatus.textContent = 'Leitura pausada.';
+      } else {
+        pauseButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>Pausar</span>';
+      }
+    }
+
+    function speakText(text, label) {
+      if (!speechSupported) {
+        audioStatus.textContent = 'A leitura em voz alta não é compatível com este navegador.';
+        return;
+      }
+
+      speech.cancel();
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.lang = 'pt-BR';
+      currentUtterance.rate = Number(speechRate.value);
+      currentUtterance.onstart = () => {
+        setAudioState('playing');
+        audioStatus.textContent = `Lendo: ${label}.`;
+      };
+      currentUtterance.onend = () => {
+        setAudioState('stopped');
+        audioStatus.textContent = 'Leitura concluída.';
+      };
+      currentUtterance.onerror = (event) => {
+        setAudioState('stopped');
+        if (event.error !== 'canceled' && event.error !== 'interrupted') {
+          audioStatus.textContent = 'Não foi possível iniciar a leitura neste navegador.';
+        }
+      };
+      speech.speak(currentUtterance);
+    }
+
+    playButton.addEventListener('click', () => {
+      const readableContent = Array.from(document.querySelectorAll('.readable-section'))
+        .map((section) => section.innerText.replace(/Ouvir seção/g, ''))
+        .join('\n');
+      speakText(readableContent, 'todo o conteúdo');
+    });
+
+    pauseButton.addEventListener('click', () => {
+      if (speech.paused) {
+        speech.resume();
+        setAudioState('playing');
+      } else if (speech.speaking) {
+        speech.pause();
+        setAudioState('paused');
+      }
+    });
+
+    stopButton.addEventListener('click', () => {
+      speech.cancel();
+      setAudioState('stopped');
+      audioStatus.textContent = 'Leitura interrompida.';
+    });
+
+    document.querySelectorAll('[data-read-section]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const section = document.getElementById(button.dataset.readSection);
+        const title = section.querySelector('h2').textContent;
+        speakText(section.innerText.replace(/Ouvir seção/g, ''), title);
+      });
+    });
+
+    speechRate.addEventListener('change', () => {
+      audioStatus.textContent = `Velocidade definida como ${speechRate.options[speechRate.selectedIndex].text.toLowerCase()}.`;
+    });
+
+    document.getElementById('increase-text').addEventListener('click', () => {
+      textScale = Math.min(textScale + 0.1, 1.3);
+      document.documentElement.style.setProperty('--text-size', `${textScale * 100}%`);
+    });
+
+    document.getElementById('reset-text').addEventListener('click', () => {
+      textScale = 1;
+      document.documentElement.style.setProperty('--text-size', `${textScale * 100}%`);
+    });
+
+    contrastToggle.addEventListener('click', () => {
+      const enabled = document.body.classList.toggle('high-contrast');
+      contrastToggle.setAttribute('aria-pressed', String(enabled));
+    });
+
+    if (!speechSupported) {
+      playButton.disabled = true;
+      pauseButton.disabled = true;
+      stopButton.disabled = true;
+      speechRate.disabled = true;
+      document.querySelectorAll('[data-read-section]').forEach((button) => {
+        button.disabled = true;
+      });
+      audioStatus.textContent = 'A leitura em voz alta não é compatível com este navegador.';
+    }
+
+    window.addEventListener('beforeunload', () => {
+      if (speechSupported) speech.cancel();
+    });
+  </script>
+
+
+<script async="" src="./Visão Clara — Acessibilidade e conscientização_files/hud" data-nf-variant="public" data-netlify-site-id="dec6e63b-4c46-4fca-a0f8-ce2fb543ccba" data-app-host="app.netlify.com"></script>
+<iframe sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" id="nl-badge-frame" title="Powered by Netlify" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; z-index: 2147483645; width: 194px; height: 64px; clip-path: path(&quot;M 3 3 H 181 V 51 H 3 Z&quot;);" data-nl-ready="1" src="./Visão Clara — Acessibilidade e conscientização_files/saved_resource.html"></iframe></body></html>
