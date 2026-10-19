@@ -1,0 +1,31 @@
+def calcula_hash(senha):
+    """
+    Função de hash simples que soma os valores ASCII 
+    de todos os caracteres da senha.
+    """
+    valor = 0
+    for letra in senha:
+        valor += ord(letra)
+    return valor
+
+
+# --- Exemplos de Uso ---
+
+# 1. Testando com a senha "olecram"
+senha_1 = "olecram"
+hash_1 = calcula_hash(senha_1)
+print(f"Senha: '{senha_1}' -> Hash: {hash_1}")
+
+# 2. Testando com a senha "marcelo123"
+senha_2 = "marcelo123"
+hash_2 = calcula_hash(senha_2)
+print(f"Senha: '{senha_2}' -> Hash: {hash_2}")
+
+# 3. Demonstrando uma colisão (entradas diferentes gerando o mesmo hash)
+# Como a soma ignora a ordem das letras, "roma" e "amor" resultam no mesmo valor
+senha_a = "roma"
+senha_b = "amor"
+
+print("\n--- Teste de Colisão ---")
+print(f"Senha: '{senha_a}' -> Hash: {calcula_hash(senha_a)}")
+print(f"Senha: '{senha_b}' -> Hash: {calcula_hash(senha_b)}")
