@@ -1,0 +1,30 @@
+import itertools
+
+# 1. Função para calcular o hash da senha
+def calcula_hash(senha):
+    valor = 0
+    for letra in senha:
+        valor = valor * 31 + ord(letra)
+    valor %= 2**32
+    return f"0x{valor:08x}"
+
+# 2. Definição da senha de teste e geração do respetivo hash
+senha_nova = "mar"
+hash_novo = calcula_hash(senha_nova)
+
+# 3. Definição do dicionário de caracteres permitidos
+dicionario_novo = "abcdefghijklmnopqrstuvwxyzABC123!@#$"
+
+print(f"Senha original: {senha_nova}")
+print(f"Hash a encontrar: {hash_novo}")
+print("A iniciar o ataque de força bruta...\n")
+
+# 4. Algoritmo de força bruta
+for combinacao in itertools.product(dicionario_novo, repeat=len(senha_nova)):
+    # Converte a tupla de caracteres numa string
+    tentativa = "".join(combinacao)
+    
+    # Compara o hash da tentativa com o hash alvo
+    if calcula_hash(tentativa) == hash_novo:
+        print(f"Sucesso! Senha encontrada: {tentativa}")
+        break
